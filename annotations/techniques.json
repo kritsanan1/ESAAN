@@ -1,0 +1,435 @@
+{
+  "version": "1.0.0",
+  "description": "Catalog of playing techniques for Phin and Khaen in Isan traditional music",
+  "technique_categories": {
+    "phin_techniques": [
+      {
+        "technique_id": "TECH_PHIN_001",
+        "name_thai": "ดีดเดี่ยว",
+        "name_english": "Single Pluck",
+        "code": "pluck_single",
+        "description_thai": "การดีดสายเดี่ยวๆ ด้วยนิ้วหนึ่งนิ้ว เป็นเทคนิคพื้นฐานที่สุด",
+        "description_english": "Plucking a single string with one finger. The most fundamental technique.",
+        "hand": "right",
+        "difficulty": "beginner",
+        "typical_duration_ms": [100, 800],
+        "acoustic_characteristics": [
+          "Clear attack transient",
+          "Single fundamental frequency",
+          "Natural decay envelope"
+        ],
+        "notation_symbol": "•",
+        "audio_example_path": "examples/phin/pluck_single.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_002",
+        "name_thai": "ดีดคู่",
+        "name_english": "Double Pluck",
+        "code": "pluck_double",
+        "description_thai": "การดีดสองสายพร้อมกัน สร้างเสียงประสาน",
+        "description_english": "Plucking two strings simultaneously, creating harmonic intervals.",
+        "hand": "right",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [150, 1000],
+        "acoustic_characteristics": [
+          "Two simultaneous fundamental frequencies",
+          "Harmonic interaction between strings",
+          "Richer timbre"
+        ],
+        "notation_symbol": "••",
+        "audio_example_path": "examples/phin/pluck_double.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_003",
+        "name_thai": "สะบัด",
+        "name_english": "Sabud (Flick)",
+        "code": "sabud",
+        "description_thai": "การสะบัดนิ้วอย่างรวดเร็วเพื่อสร้างเสียงที่คมชัดและมีพลัง",
+        "description_english": "Quick flicking motion creating sharp, powerful attack with distinctive timbre.",
+        "hand": "right",
+        "difficulty": "advanced",
+        "typical_duration_ms": [80, 400],
+        "acoustic_characteristics": [
+          "Very sharp attack transient",
+          "Enhanced high-frequency content",
+          "Percussive quality",
+          "Strong initial amplitude"
+        ],
+        "notation_symbol": "↯",
+        "audio_example_path": "examples/phin/sabud.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_004",
+        "name_thai": "สั่น / vibrato",
+        "name_english": "Vibrato",
+        "code": "vibrato",
+        "description_thai": "การสั่นนิ้วบนสายเพื่อสร้างความผันแปรของระดับเสียง",
+        "description_english": "Finger oscillation on string creating periodic pitch variation.",
+        "hand": "left",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [300, 3000],
+        "acoustic_characteristics": [
+          "Periodic pitch modulation",
+          "Typical rate: 4-7 Hz",
+          "Extent: 10-30 cents",
+          "Adds expressiveness and warmth"
+        ],
+        "notation_symbol": "~",
+        "audio_example_path": "examples/phin/vibrato.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_005",
+        "name_thai": "ตีท้าย / hammer-on",
+        "name_english": "Hammer-on",
+        "code": "hammer_on",
+        "description_thai": "การใช้นิ้วซ้ายกดลงบนสายอย่างแรงเพื่อสร้างเสียงโดยไม่ต้องดีด",
+        "description_english": "Fretting a higher note forcefully with the left hand without plucking.",
+        "hand": "left",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [50, 200],
+        "acoustic_characteristics": [
+          "Softer attack than pluck",
+          "Ascending pitch",
+          "Legato connection between notes"
+        ],
+        "notation_symbol": "H",
+        "audio_example_path": "examples/phin/hammer_on.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_006",
+        "name_thai": "ดึงออก / pull-off",
+        "name_english": "Pull-off",
+        "code": "pull_off",
+        "description_thai": "การดึงนิ้วออกจากสายอย่างรวดเร็วเพื่อสร้างเสียงต่ำลง",
+        "description_english": "Pulling finger off string to sound a lower note without plucking.",
+        "hand": "left",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [50, 200],
+        "acoustic_characteristics": [
+          "Softer attack than pluck",
+          "Descending pitch",
+          "Smooth legato transition"
+        ],
+        "notation_symbol": "P",
+        "audio_example_path": "examples/phin/pull_off.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_007",
+        "name_thai": "เลื่อน / slide",
+        "name_english": "Slide",
+        "code": "slide",
+        "description_thai": "การเลื่อนนิ้วบนสายจากตำแหน่งหนึ่งไปอีกตำแหน่งหนึ่ง",
+        "description_english": "Sliding finger along string from one position to another.",
+        "hand": "left",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [100, 500],
+        "acoustic_characteristics": [
+          "Continuous pitch glide",
+          "Portamento effect",
+          "Can be ascending or descending"
+        ],
+        "notation_symbol": "/  or  \\",
+        "audio_example_path": "examples/phin/slide.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_008",
+        "name_thai": "อั้น / mute",
+        "name_english": "Mute",
+        "code": "mute",
+        "description_thai": "การกดสายเบาๆ เพื่อสร้างเสียงที่ถูกทำให้เงียบลง",
+        "description_english": "Lightly dampening strings to create muted, percussive sound.",
+        "hand": "left_or_right",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [50, 300],
+        "acoustic_characteristics": [
+          "Suppressed fundamental frequency",
+          "Percussive attack",
+          "Reduced sustain",
+          "Noise-like spectrum"
+        ],
+        "notation_symbol": "x",
+        "audio_example_path": "examples/phin/mute.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_009",
+        "name_thai": "ดีดสลับ / alternating pluck",
+        "name_english": "Alternating Pluck",
+        "code": "alternating",
+        "description_thai": "การดีดสายสลับกันอย่างรวดเร็วด้วยนิ้วหลายนิ้ว",
+        "description_english": "Rapidly alternating plucks with multiple fingers.",
+        "hand": "right",
+        "difficulty": "advanced",
+        "typical_duration_ms": [50, 150],
+        "acoustic_characteristics": [
+          "Rapid note succession",
+          "Even rhythmic pattern",
+          "Consistent attack and decay"
+        ],
+        "notation_symbol": "i-m-i-m",
+        "audio_example_path": "examples/phin/alternating.wav"
+      },
+      {
+        "technique_id": "TECH_PHIN_010",
+        "name_thai": "เทรโมโล / tremolo",
+        "name_english": "Tremolo",
+        "code": "tremolo",
+        "description_thai": "การดีดสายซ้ำๆ อย่างรวดเร็วมากเพื่อสร้างเสียงต่อเนื่อง",
+        "description_english": "Very rapid repeated plucking creating sustained tremolo effect.",
+        "hand": "right",
+        "difficulty": "advanced",
+        "typical_duration_ms": [20, 60],
+        "acoustic_characteristics": [
+          "Extremely rapid note repetition (10-20 Hz)",
+          "Creates sustained pitch illusion",
+          "Requires high technical control"
+        ],
+        "notation_symbol": "≈",
+        "audio_example_path": "examples/phin/tremolo.wav"
+      }
+    ],
+    "khaen_techniques": [
+      {
+        "technique_id": "TECH_KHAEN_001",
+        "name_thai": "เป่าเดี่ยว / เสียงเดี่ยว",
+        "name_english": "Monophonic",
+        "code": "monophonic",
+        "description_thai": "การเป่าท่อเดียวให้เสียงเดี่ยว",
+        "description_english": "Sounding a single pipe for monophonic melody.",
+        "difficulty": "beginner",
+        "typical_duration_ms": [100, 5000],
+        "acoustic_characteristics": [
+          "Single fundamental frequency",
+          "Clean reed sound",
+          "Sustained tone possible with circular breathing"
+        ],
+        "notation_symbol": "○",
+        "audio_example_path": "examples/khaen/monophonic.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_002",
+        "name_thai": "เสียงคู่",
+        "name_english": "Dyad",
+        "code": "dyad",
+        "description_thai": "การเป่าสองท่อพร้อมกันสร้างช่วงเสียง",
+        "description_english": "Sounding two pipes simultaneously creating harmonic interval.",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [150, 5000],
+        "acoustic_characteristics": [
+          "Two simultaneous fundamentals",
+          "Harmonic intervals (typically 4th, 5th, or octave)",
+          "Complex beating patterns possible"
+        ],
+        "notation_symbol": "◎",
+        "audio_example_path": "examples/khaen/dyad.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_003",
+        "name_thai": "เสียงสาม",
+        "name_english": "Triad",
+        "code": "triad",
+        "description_thai": "การเป่าสามท่อพร้อมกันสร้างคอร์ด",
+        "description_english": "Sounding three pipes simultaneously creating triad chord.",
+        "difficulty": "advanced",
+        "typical_duration_ms": [200, 5000],
+        "acoustic_characteristics": [
+          "Three simultaneous fundamentals",
+          "Triadic harmony",
+          "Rich polyphonic texture"
+        ],
+        "notation_symbol": "◉",
+        "audio_example_path": "examples/khaen/triad.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_004",
+        "name_thai": "คอร์ด / เสียงประสาน",
+        "name_english": "Chord",
+        "code": "chord",
+        "description_thai": "การเป่าหลายท่อพร้อมกัน (4 ท่อขึ้นไป) สร้างเสียงประสานที่ซับซ้อน",
+        "description_english": "Sounding four or more pipes simultaneously for complex chords.",
+        "difficulty": "master",
+        "typical_duration_ms": [250, 5000],
+        "acoustic_characteristics": [
+          "Four or more simultaneous fundamentals",
+          "Complex harmonic structure",
+          "Full, rich sound"
+        ],
+        "notation_symbol": "●",
+        "audio_example_path": "examples/khaen/chord.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_005",
+        "name_thai": "เสียงทอด / drone",
+        "name_english": "Drone",
+        "code": "drone",
+        "description_thai": "การเป่าเสียงต่อเนื่องยาวเป็นพื้นหลัง",
+        "description_english": "Sustained continuous tone as harmonic background.",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [2000, 30000],
+        "acoustic_characteristics": [
+          "Very long sustained tone",
+          "Constant pitch",
+          "Provides harmonic foundation",
+          "Often uses circular breathing"
+        ],
+        "notation_symbol": "━",
+        "audio_example_path": "examples/khaen/drone.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_006",
+        "name_thai": "ลมหายใจวน / circular breathing",
+        "name_english": "Circular Breathing",
+        "code": "circular",
+        "description_thai": "เทคนิคการหายใจที่ทำให้เป่าเสียงต่อเนื่องได้โดยไม่หยุด",
+        "description_english": "Breathing technique allowing continuous sound without interruption.",
+        "difficulty": "advanced",
+        "typical_duration_ms": [5000, 60000],
+        "acoustic_characteristics": [
+          "Uninterrupted sustained tone",
+          "Allows extremely long phrases",
+          "Slight amplitude variations during technique"
+        ],
+        "notation_symbol": "∞",
+        "audio_example_path": "examples/khaen/circular.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_007",
+        "name_thai": "เป่าขาดๆ / staccato",
+        "name_english": "Staccato",
+        "code": "staccato",
+        "description_thai": "การเป่าเสียงสั้นๆ ขาดๆ",
+        "description_english": "Short, detached notes with silence between.",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [50, 200],
+        "acoustic_characteristics": [
+          "Short note duration",
+          "Clear separation between notes",
+          "Sharp articulation"
+        ],
+        "notation_symbol": ".",
+        "audio_example_path": "examples/khaen/staccato.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_008",
+        "name_thai": "เป่าต่อเนื่อง / legato",
+        "name_english": "Legato",
+        "code": "legato",
+        "description_thai": "การเป่าเสียงต่อเนื่องไม่ขาด",
+        "description_english": "Smooth, connected notes without gaps.",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [200, 5000],
+        "acoustic_characteristics": [
+          "Smooth transitions between pitches",
+          "No silence between notes",
+          "Flowing melodic line"
+        ],
+        "notation_symbol": "⌢",
+        "audio_example_path": "examples/khaen/legato.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_009",
+        "name_thai": "สั่น / trill",
+        "name_english": "Trill",
+        "code": "trill",
+        "description_thai": "การสลับเป่าระหว่างสองท่ออย่างรวดเร็ว",
+        "description_english": "Rapid alternation between two adjacent pitches.",
+        "difficulty": "advanced",
+        "typical_duration_ms": [300, 3000],
+        "acoustic_characteristics": [
+          "Rapid pitch alternation (4-8 Hz)",
+          "Creates ornamental effect",
+          "Typically between adjacent scale degrees"
+        ],
+        "notation_symbol": "tr",
+        "audio_example_path": "examples/khaen/trill.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_010",
+        "name_thai": "เลื่อนเสียง / glissando",
+        "name_english": "Glissando",
+        "code": "glissando",
+        "description_thai": "การเปลี่ยนท่อไปเรื่อยๆ สร้างเสียงเลื่อนต่อเนื่อง",
+        "description_english": "Sliding through sequential pipes creating continuous pitch change.",
+        "difficulty": "advanced",
+        "typical_duration_ms": [200, 1000],
+        "acoustic_characteristics": [
+          "Sequential pitch change",
+          "Stepped rather than smooth (discrete pipe pitches)",
+          "Ascending or descending"
+        ],
+        "notation_symbol": "gliss",
+        "audio_example_path": "examples/khaen/glissando.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_011",
+        "name_thai": "เน้นลมหายใจ / breath attack",
+        "name_english": "Breath Attack",
+        "code": "breath_attack",
+        "description_thai": "การเน้นการเริ่มต้นเสียงด้วยการเป่าแรง สร้างเสียงลมหายใจที่ชัดเจน",
+        "description_english": "Emphasized breath sound at note onset, creating percussive air attack.",
+        "difficulty": "intermediate",
+        "typical_duration_ms": [20, 100],
+        "acoustic_characteristics": [
+          "Audible breath noise",
+          "Strong transient attack",
+          "Adds percussive quality",
+          "High-frequency noise component"
+        ],
+        "notation_symbol": "^",
+        "audio_example_path": "examples/khaen/breath_attack.wav"
+      },
+      {
+        "technique_id": "TECH_KHAEN_012",
+        "name_thai": "เป่าสั่น / flutter tonguing",
+        "name_english": "Flutter Tongue",
+        "code": "flutter",
+        "description_thai": "การใช้ลิ้นสั่นขณะเป่าสร้างเสียงสั่นไหว",
+        "description_english": "Rolling the tongue while blowing creating fluttering effect.",
+        "difficulty": "advanced",
+        "typical_duration_ms": [200, 2000],
+        "acoustic_characteristics": [
+          "Rapid amplitude modulation",
+          "Flutter rate: 15-30 Hz",
+          "Adds rhythmic texture",
+          "Tremolo-like effect"
+        ],
+        "notation_symbol": "FL",
+        "audio_example_path": "examples/khaen/flutter.wav"
+      }
+    ]
+  },
+  "technique_combinations": [
+    {
+      "combination_id": "COMBO_001",
+      "name": "Phin: Sabud with Vibrato",
+      "techniques": ["sabud", "vibrato"],
+      "description": "Sharp attack followed by sustained vibrato, common in expressive passages",
+      "difficulty": "advanced"
+    },
+    {
+      "combination_id": "COMBO_002",
+      "name": "Phin: Hammer-on Pull-off Chain",
+      "techniques": ["hammer_on", "pull_off"],
+      "description": "Rapid succession of hammer-ons and pull-offs creating flowing legato line",
+      "difficulty": "advanced"
+    },
+    {
+      "combination_id": "COMBO_003",
+      "name": "Khaen: Drone with Melody",
+      "techniques": ["drone", "monophonic", "circular"],
+      "description": "Sustained drone on lower pipes while playing melody on upper pipes",
+      "difficulty": "master"
+    },
+    {
+      "combination_id": "COMBO_004",
+      "name": "Khaen: Chord Trill",
+      "techniques": ["chord", "trill"],
+      "description": "Trilling between two chord positions",
+      "difficulty": "master"
+    }
+  ],
+  "notes": {
+    "learning_progression": "Techniques are typically learned in order of difficulty: beginner → intermediate → advanced → master. Combinations are introduced after individual techniques are mastered.",
+    "regional_variations": "Some technique names and execution styles may vary across different regions of Isan. The terminology here represents common usage.",
+    "notation": "The symbols provided are informal and used for quick reference. Formal notation may use standard Western music notation with additional annotations."
+  }
+}

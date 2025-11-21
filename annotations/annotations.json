@@ -1,0 +1,183 @@
+[
+  {
+    "file_id": "PHIN_20250115_001",
+    "version": "1.0.0",
+    "instrument": "phin",
+    "annotator_info": {
+      "annotator_ids": ["ANN_001", "ANN_002"],
+      "annotation_date": "2025-01-16",
+      "annotation_duration_minutes": 45,
+      "inter_annotator_agreement": 0.96,
+      "notes": "High quality recording with clear note onsets. Both annotators agreed on 96% of annotations."
+    },
+    "musical_context": {
+      "mode": "thang_san",
+      "lai_pattern": "lai_po_sai",
+      "tempo_bpm": 120,
+      "key_note": "D",
+      "time_signature": "4/4",
+      "form_structure": "intro-main_theme-variation-outro"
+    },
+    "annotations": [
+      {
+        "annotation_id": "ANN_001_001",
+        "onset_time": 0.523,
+        "offset_time": 1.245,
+        "duration": 0.722,
+        "annotation_type": "note",
+        "pitch": {
+          "f0_hz": 293.66,
+          "note_name": "D4",
+          "midi_note": 62,
+          "cents_deviation": -8,
+          "vibrato_present": true,
+          "vibrato_rate_hz": 5.2,
+          "vibrato_extent_cents": 15,
+          "pitch_contour": [
+            {"time": 0.523, "f0": 291.5},
+            {"time": 0.623, "f0": 293.66},
+            {"time": 0.723, "f0": 295.2},
+            {"time": 0.823, "f0": 293.66},
+            {"time": 0.923, "f0": 292.1},
+            {"time": 1.023, "f0": 293.66},
+            {"time": 1.123, "f0": 294.8},
+            {"time": 1.223, "f0": 293.66}
+          ]
+        },
+        "technique": {
+          "primary_technique": "pluck_single",
+          "articulation": "normal",
+          "attack_type": "medium",
+          "release_type": "medium",
+          "phin_specific": {
+            "plucking_pattern": "single",
+            "string_number": 2,
+            "fret_position": 0,
+            "hammer_on": false,
+            "pull_off": false,
+            "slide": false,
+            "sabud": false,
+            "mute": false
+          }
+        },
+        "dynamics": {
+          "loudness_db": -18.5,
+          "dynamic_level": "mf",
+          "crescendo": false,
+          "diminuendo": false,
+          "accent": false
+        },
+        "timbre": {
+          "spectral_centroid": 850.5,
+          "brightness": "warm",
+          "roughness": 0.15
+        },
+        "section_label": "intro",
+        "phrase_label": "phrase_A",
+        "confidence": 0.98,
+        "notes": "Clear attack with smooth vibrato. Typical lai po sai opening note."
+      },
+      {
+        "annotation_id": "ANN_001_002",
+        "onset_time": 1.523,
+        "offset_time": 2.145,
+        "duration": 0.622,
+        "annotation_type": "note",
+        "pitch": {
+          "f0_hz": 440.00,
+          "note_name": "A4",
+          "midi_note": 69,
+          "cents_deviation": 2,
+          "vibrato_present": false
+        },
+        "technique": {
+          "primary_technique": "pluck_single",
+          "articulation": "legato",
+          "attack_type": "soft",
+          "release_type": "long",
+          "phin_specific": {
+            "plucking_pattern": "single",
+            "string_number": 1,
+            "fret_position": 7,
+            "hammer_on": false,
+            "pull_off": false,
+            "slide": false,
+            "sabud": false,
+            "mute": false
+          }
+        },
+        "dynamics": {
+          "loudness_db": -19.2,
+          "dynamic_level": "mp",
+          "crescendo": false,
+          "diminuendo": true,
+          "accent": false
+        },
+        "timbre": {
+          "spectral_centroid": 920.3,
+          "brightness": "bright",
+          "roughness": 0.10
+        },
+        "section_label": "intro",
+        "phrase_label": "phrase_A",
+        "confidence": 0.97,
+        "notes": "Smooth transition from D4. Slight diminuendo towards the end."
+      },
+      {
+        "annotation_id": "ANN_001_003",
+        "onset_time": 2.523,
+        "offset_time": 3.245,
+        "duration": 0.722,
+        "annotation_type": "note",
+        "pitch": {
+          "f0_hz": 587.33,
+          "note_name": "D5",
+          "midi_note": 74,
+          "cents_deviation": -5,
+          "vibrato_present": true,
+          "vibrato_rate_hz": 6.1,
+          "vibrato_extent_cents": 20
+        },
+        "technique": {
+          "primary_technique": "sabud",
+          "secondary_techniques": ["vibrato"],
+          "articulation": "accent",
+          "attack_type": "hard",
+          "release_type": "short",
+          "phin_specific": {
+            "plucking_pattern": "single",
+            "string_number": 1,
+            "fret_position": 12,
+            "hammer_on": false,
+            "pull_off": false,
+            "slide": false,
+            "sabud": true,
+            "mute": false
+          }
+        },
+        "dynamics": {
+          "loudness_db": -15.8,
+          "dynamic_level": "f",
+          "crescendo": false,
+          "diminuendo": false,
+          "accent": true
+        },
+        "timbre": {
+          "spectral_centroid": 1150.8,
+          "brightness": "brilliant",
+          "roughness": 0.25
+        },
+        "section_label": "main_theme",
+        "phrase_label": "phrase_B",
+        "confidence": 0.99,
+        "notes": "Characteristic sabud technique with pronounced accent. This marks the transition to main theme."
+      }
+    ],
+    "metadata": {
+      "total_notes": 147,
+      "total_techniques": 8,
+      "annotation_quality_score": 9.2,
+      "completeness": 0.98
+    }
+  }
+]
