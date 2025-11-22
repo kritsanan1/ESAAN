@@ -1,0 +1,355 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Isan Music MIR Dataset - Annotation Schema",
+  "description": "JSON Schema for musical annotations including onset/offset, pitch, techniques, and dynamics",
+  "version": "1.0.0",
+  "type": "object",
+  "required": ["file_id", "version", "annotator_info", "annotations"],
+  "properties": {
+    "file_id": {
+      "type": "string",
+      "pattern": "^(PHIN|KHAEN|ENS)_\\d{8}_\\d{3}$",
+      "description": "Unique file identifier matching metadata.csv"
+    },
+    "version": {
+      "type": "string",
+      "description": "Annotation schema version"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": ["phin", "khaen", "ensemble"],
+      "description": "Primary instrument type"
+    },
+    "annotator_info": {
+      "type": "object",
+      "required": ["annotator_ids", "annotation_date"],
+      "properties": {
+        "annotator_ids": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "List of annotator IDs"
+        },
+        "annotation_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of annotation completion"
+        },
+        "annotation_duration_minutes": {
+          "type": "number",
+          "description": "Time spent on annotation"
+        },
+        "inter_annotator_agreement": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Inter-annotator agreement score (0-1)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "General annotation notes"
+        }
+      }
+    },
+    "musical_context": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "description": "Musical mode (e.g., thang_san, thang_yao)"
+        },
+        "lai_pattern": {
+          "type": "string",
+          "description": "Traditional pattern name"
+        },
+        "tempo_bpm": {
+          "type": "number",
+          "description": "Average tempo in BPM"
+        },
+        "key_note": {
+          "type": "string",
+          "description": "Root note/key"
+        },
+        "time_signature": {
+          "type": "string",
+          "description": "Time signature (e.g., 4/4, 2/4)"
+        },
+        "form_structure": {
+          "type": "string",
+          "description": "Musical form (e.g., intro-verse-chorus-outro)"
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "description": "Array of temporal annotations",
+      "items": {
+        "type": "object",
+        "required": ["onset_time", "offset_time", "annotation_type"],
+        "properties": {
+          "annotation_id": {
+            "type": "string",
+            "description": "Unique annotation ID within this file"
+          },
+          "onset_time": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Start time in seconds"
+          },
+          "offset_time": {
+            "type": "number",
+            "minimum": 0,
+            "description": "End time in seconds"
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Duration in seconds (offset - onset)"
+          },
+          "annotation_type": {
+            "type": "string",
+            "enum": ["note", "phrase", "technique", "section", "event"],
+            "description": "Type of annotation"
+          },
+          "pitch": {
+            "type": "object",
+            "properties": {
+              "f0_hz": {
+                "type": "number",
+                "description": "Fundamental frequency in Hz"
+              },
+              "note_name": {
+                "type": "string",
+                "description": "Western note name (e.g., C4, D#5)"
+              },
+              "midi_note": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127,
+                "description": "MIDI note number"
+              },
+              "cents_deviation": {
+                "type": "number",
+                "description": "Deviation from equal temperament in cents"
+              },
+              "vibrato_present": {
+                "type": "boolean",
+                "description": "Vibrato detected"
+              },
+              "vibrato_rate_hz": {
+                "type": "number",
+                "description": "Vibrato rate in Hz"
+              },
+              "vibrato_extent_cents": {
+                "type": "number",
+                "description": "Vibrato extent in cents"
+              },
+              "pitch_contour": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "time": {"type": "number"},
+                    "f0": {"type": "number"}
+                  }
+                },
+                "description": "Detailed pitch contour (time, f0 pairs)"
+              }
+            }
+          },
+          "technique": {
+            "type": "object",
+            "properties": {
+              "primary_technique": {
+                "type": "string",
+                "description": "Primary playing technique"
+              },
+              "secondary_techniques": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Additional techniques applied"
+              },
+              "articulation": {
+                "type": "string",
+                "enum": ["staccato", "legato", "normal", "marcato"],
+                "description": "Articulation type"
+              },
+              "attack_type": {
+                "type": "string",
+                "enum": ["soft", "medium", "hard", "accent"],
+                "description": "Attack intensity"
+              },
+              "release_type": {
+                "type": "string",
+                "enum": ["short", "medium", "long", "sustained"],
+                "description": "Release/sustain type"
+              },
+              "phin_specific": {
+                "type": "object",
+                "properties": {
+                  "plucking_pattern": {
+                    "type": "string",
+                    "enum": ["single", "double", "alternating", "tremolo"],
+                    "description": "Plucking pattern for Phin"
+                  },
+                  "string_number": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3,
+                    "description": "String number (1-3)"
+                  },
+                  "fret_position": {
+                    "type": "integer",
+                    "description": "Fret position"
+                  },
+                  "hammer_on": {
+                    "type": "boolean",
+                    "description": "Hammer-on technique used"
+                  },
+                  "pull_off": {
+                    "type": "boolean",
+                    "description": "Pull-off technique used"
+                  },
+                  "slide": {
+                    "type": "boolean",
+                    "description": "Slide technique used"
+                  },
+                  "sabud": {
+                    "type": "boolean",
+                    "description": "Sabud (flick) technique used"
+                  },
+                  "mute": {
+                    "type": "boolean",
+                    "description": "Muted note"
+                  }
+                }
+              },
+              "khaen_specific": {
+                "type": "object",
+                "properties": {
+                  "voicing_type": {
+                    "type": "string",
+                    "enum": ["monophonic", "dyad", "triad", "chord", "drone"],
+                    "description": "Type of voicing"
+                  },
+                  "active_pipes": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 16
+                    },
+                    "description": "List of active pipe numbers"
+                  },
+                  "breath_technique": {
+                    "type": "string",
+                    "enum": ["continuous", "tongued", "flutter", "circular"],
+                    "description": "Breathing technique"
+                  },
+                  "drone_present": {
+                    "type": "boolean",
+                    "description": "Drone accompaniment present"
+                  },
+                  "polyphonic_voices": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16,
+                    "description": "Number of simultaneous voices"
+                  }
+                }
+              }
+            }
+          },
+          "dynamics": {
+            "type": "object",
+            "properties": {
+              "loudness_db": {
+                "type": "number",
+                "description": "Loudness in dB"
+              },
+              "dynamic_level": {
+                "type": "string",
+                "enum": ["ppp", "pp", "p", "mp", "mf", "f", "ff", "fff"],
+                "description": "Dynamic marking"
+              },
+              "crescendo": {
+                "type": "boolean",
+                "description": "Crescendo present"
+              },
+              "diminuendo": {
+                "type": "boolean",
+                "description": "Diminuendo present"
+              },
+              "accent": {
+                "type": "boolean",
+                "description": "Accented note"
+              }
+            }
+          },
+          "timbre": {
+            "type": "object",
+            "properties": {
+              "spectral_centroid": {
+                "type": "number",
+                "description": "Spectral centroid in Hz"
+              },
+              "brightness": {
+                "type": "string",
+                "enum": ["dark", "warm", "neutral", "bright", "brilliant"],
+                "description": "Subjective brightness"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Roughness score (0-1)"
+              }
+            }
+          },
+          "section_label": {
+            "type": "string",
+            "description": "Section name (e.g., intro, verse, bridge, outro)"
+          },
+          "phrase_label": {
+            "type": "string",
+            "description": "Phrase identifier"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Annotator confidence (0-1)"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Additional notes for this annotation"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "total_notes": {
+          "type": "integer",
+          "description": "Total number of notes annotated"
+        },
+        "total_techniques": {
+          "type": "integer",
+          "description": "Total number of techniques identified"
+        },
+        "annotation_quality_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Overall annotation quality score"
+        },
+        "completeness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Annotation completeness ratio"
+        }
+      }
+    }
+  }
+}

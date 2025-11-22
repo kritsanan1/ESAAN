@@ -1,0 +1,93 @@
+# Isan Traditional Music MIR Dataset Requirements
+# Generated: January 21, 2025
+
+# Core scientific computing
+numpy>=1.21.0,<2.0.0
+scipy>=1.7.0
+pandas>=1.3.0
+
+# Audio processing
+librosa>=0.9.0
+soundfile>=0.10.0
+pyaudio>=0.2.11
+pydub>=0.25.0
+
+# Machine learning
+torch>=1.9.0
+torchvision>=0.10.0
+scikit-learn>=1.0.0
+tensorboard>=2.7.0
+
+# Apache Airflow (orchestration)
+apache-airflow==2.7.0
+apache-airflow-providers-postgres>=5.0.0
+
+# Data visualization
+matplotlib>=3.4.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Dashboard
+streamlit>=1.20.0
+
+# Configuration and utilities
+pyyaml>=5.4.0
+click>=8.0.0
+tqdm>=4.62.0
+requests>=2.26.0
+
+# Database
+sqlalchemy>=1.4.0
+psycopg2-binary>=2.9.0
+
+# File formats
+h5py>=3.3.0
+parquet>=1.3.0
+openpyxl>=3.0.0
+
+# Development tools
+pytest>=6.2.0
+pytest-cov>=2.12.0
+black>=21.0.0
+flake8>=3.9.0
+mypy>=0.910
+
+# Optional: Music theory and analysis
+music21>=7.1.0
+pretty_midi>=0.2.0
+mir_eval>=0.6
+
+# Optional: Audio I/O backends
+sounddevice>=0.4.0
+audioread>=2.1.0
+
+# Optional: YouTube/Facebook downloading (for legal content only)
+yt-dlp>=2023.1.0
+facebook-sdk>=3.1.0
+
+# Optional: Cloud storage
+boto3>=1.18.0  # AWS S3
+google-cloud-storage>=1.42.0  # Google Cloud Storage
+azure-storage-blob>=12.8.0  # Azure Blob Storage
+
+# Optional: Experiment tracking
+mlflow>=1.20.0
+wandb>=0.12.0
+
+# Optional: Distributed processing
+celery>=5.2.0
+redis>=3.5.0
+
+# Development dependencies (optional)
+jupyter>=1.0.0
+jupyterlab>=3.2.0
+ipython>=7.25.0
+
+# Documentation
+sphinx>=4.0.0
+sphinx-rtd-theme>=0.5.0
+sphinxcontrib-napoleon>=0.7
+
+# Security (for production)
+cryptography>=3.4.0
+python-dotenv>=0.19.0
