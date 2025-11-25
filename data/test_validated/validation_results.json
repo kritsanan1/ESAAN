@@ -1,0 +1,67 @@
+[
+  {
+    "file_path": "data/raw/raw_audio/phuthai/2.wav",
+    "file_name": "2.wav",
+    "status": "issues_found",
+    "issues": [
+      "Duration too long: 95.46s > 60.0s"
+    ],
+    "duration": 95.4609977324263,
+    "sample_rate": 22050,
+    "channels": 1,
+    "snr": 32.77855157852173,
+    "corrupted": false
+  },
+  {
+    "file_path": "data/raw/raw_audio/phuthai/3.wav",
+    "file_name": "3.wav",
+    "status": "issues_found",
+    "issues": [
+      "Duration too long: 131.48s > 60.0s"
+    ],
+    "duration": 131.4849886621315,
+    "sample_rate": 22050,
+    "channels": 1,
+    "snr": 31.89420223236084,
+    "corrupted": false
+  },
+  {
+    "file_path": "data/raw/raw_audio/phuthai/1.wav",
+    "file_name": "1.wav",
+    "status": "issues_found",
+    "issues": [
+      "Duration too long: 163.98s > 60.0s"
+    ],
+    "duration": 163.98099773242632,
+    "sample_rate": 22050,
+    "channels": 1,
+    "snr": 36.23380899429321,
+    "corrupted": false
+  },
+  {
+    "file_path": "data/raw/raw_audio/phuthai/4.wav",
+    "file_name": "4.wav",
+    "status": "issues_found",
+    "issues": [
+      "Duration too long: 74.39s > 60.0s"
+    ],
+    "duration": 74.38897959183673,
+    "sample_rate": 22050,
+    "channels": 1,
+    "snr": 29.801630973815918,
+    "corrupted": false
+  },
+  {
+    "file_path": "data/raw/raw_audio/toei/5.wav",
+    "file_name": "5.wav",
+    "status": "issues_found",
+    "issues": [
+      "Duration too long: 283.50s > 60.0s"
+    ],
+    "duration": 283.5009977324263,
+    "sample_rate": 22050,
+    "channels": 1,
+    "snr": 27.87414312362671,
+    "corrupted": false
+  }
+]

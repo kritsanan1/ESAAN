@@ -1,0 +1,177 @@
+{
+  "version": "1.0.0",
+  "description": "Musical modes and scales used in Isan traditional music",
+  "modes": [
+    {
+      "mode_id": "MODE_001",
+      "name_thai": "ทางซั้น",
+      "name_english": "Thang San",
+      "name_romanized": "Thaang Saan",
+      "description_thai": "บันไดเสียงแบบเพนทาโทนิค มีลักษณะร่าเริง สดใส มักใช้ในเพลงฉลอง งานบุญ",
+      "description_english": "Pentatonic scale with joyful, bright character. Commonly used in celebratory and festive music.",
+      "scale_type": "pentatonic",
+      "interval_pattern": ["W", "W", "W+H", "W", "W+H"],
+      "notes_relative": ["1", "2", "3", "5", "6"],
+      "notes_c_major": ["C", "D", "E", "G", "A"],
+      "notes_d_major": ["D", "E", "F#", "A", "B"],
+      "mood": "joyful",
+      "usage_context": ["celebrations", "festivals", "weddings", "temple ceremonies"],
+      "characteristics": [
+        "Bright and uplifting mood",
+        "Absence of semitones creates smooth melodic flow",
+        "Often features stepwise motion",
+        "Allows for extensive ornamentation"
+      ],
+      "typical_tempo_range_bpm": [100, 140],
+      "example_lais": ["lai_po_sai", "lai_noi", "lai_yai"],
+      "tuning_notes": {
+        "phin": ["D", "A", "D"],
+        "khaen": ["C", "D", "E", "G", "A"]
+      }
+    },
+    {
+      "mode_id": "MODE_002",
+      "name_thai": "ทางย้าว",
+      "name_english": "Thang Yao",
+      "name_romanized": "Thaang Yaaw",
+      "description_thai": "บันไดเสียงแบบเพนทาโทนิค มีลักษณะโศกเศร้า เศร้าสร้อย มักใช้ในเพลงรำพัน เพลงคร่ำครวญ",
+      "description_english": "Pentatonic scale with melancholic, sorrowful character. Used in laments and emotional narratives.",
+      "scale_type": "pentatonic",
+      "interval_pattern": ["W+H", "W", "W", "W+H", "W"],
+      "notes_relative": ["1", "b3", "4", "5", "b7"],
+      "notes_c_major": ["C", "Eb", "F", "G", "Bb"],
+      "notes_d_major": ["D", "F", "G", "A", "C"],
+      "mood": "melancholic",
+      "usage_context": ["laments", "love_songs", "storytelling", "emotional_expression"],
+      "characteristics": [
+        "Melancholic and introspective mood",
+        "Minor-like quality due to flatted third",
+        "Often features descending melodic lines",
+        "Suitable for expressive vibrato and ornamentation"
+      ],
+      "typical_tempo_range_bpm": [60, 100],
+      "example_lais": ["lai_soi", "lai_sutsanaen", "lai_klon"],
+      "tuning_notes": {
+        "phin": ["D", "G", "D"],
+        "khaen": ["C", "Eb", "F", "G", "Bb"]
+      }
+    },
+    {
+      "mode_id": "MODE_003",
+      "name_thai": "ลายโป้ซาย",
+      "name_english": "Lai Po Sai",
+      "name_romanized": "Laai Poo Saai",
+      "description_thai": "ลายเพลงดั้งเดิมที่มีโครงสร้างเฉพาะ ผสมผสานระหว่างทางซั้นและทางย้าว",
+      "description_english": "Traditional melodic pattern with specific structural characteristics, blending elements of both Thang San and Thang Yao.",
+      "scale_type": "mixed_pentatonic",
+      "interval_pattern": ["variable"],
+      "notes_relative": ["1", "2", "b3", "3", "4", "5", "6", "b7"],
+      "notes_c_major": ["C", "D", "Eb", "E", "F", "G", "A", "Bb"],
+      "notes_d_major": ["D", "E", "F", "F#", "G", "A", "B", "C"],
+      "mood": "versatile",
+      "usage_context": ["traditional_performances", "demonstrations", "educational"],
+      "characteristics": [
+        "Combines bright and dark elements",
+        "Complex melodic patterns",
+        "Showcases technical virtuosity",
+        "Features distinctive rhythmic patterns"
+      ],
+      "typical_tempo_range_bpm": [100, 130],
+      "example_lais": ["lai_po_sai_traditional"],
+      "tuning_notes": {
+        "phin": ["D", "A", "D"],
+        "khaen": ["variable"]
+      }
+    },
+    {
+      "mode_id": "MODE_004",
+      "name_thai": "ลายย่อย",
+      "name_english": "Lai Noi",
+      "name_romanized": "Laai Nɔ̂i",
+      "description_thai": "ลายเพลงสั้น มีลักษณะกระชับ มักใช้เป็นลายเชื่อมหรือลายเติม",
+      "description_english": "Short melodic pattern, compact in structure. Often used as transitions or fills.",
+      "scale_type": "pentatonic",
+      "interval_pattern": ["based_on_thang_san"],
+      "notes_relative": ["1", "2", "3", "5", "6"],
+      "notes_c_major": ["C", "D", "E", "G", "A"],
+      "notes_d_major": ["D", "E", "F#", "A", "B"],
+      "mood": "playful",
+      "usage_context": ["transitions", "fills", "interludes"],
+      "characteristics": [
+        "Short and concise melodic phrases",
+        "Often repeated with variations",
+        "Light and playful character",
+        "Quick execution required"
+      ],
+      "typical_tempo_range_bpm": [120, 160],
+      "example_lais": ["lai_noi_standard"],
+      "tuning_notes": {
+        "phin": ["D", "A", "D"],
+        "khaen": ["C", "D", "E", "G", "A"]
+      }
+    },
+    {
+      "mode_id": "MODE_005",
+      "name_thai": "ลายใหญ่",
+      "name_english": "Lai Yai",
+      "name_romanized": "Laai Yài",
+      "description_thai": "ลายเพลงยาว มีโครงสร้างซับซ้อน มักใช้ในการแสดงที่สำคัญ",
+      "description_english": "Long melodic pattern with complex structure. Used in important performances.",
+      "scale_type": "pentatonic",
+      "interval_pattern": ["based_on_thang_san_extended"],
+      "notes_relative": ["1", "2", "3", "5", "6"],
+      "notes_c_major": ["C", "D", "E", "G", "A"],
+      "notes_d_major": ["D", "E", "F#", "A", "B"],
+      "mood": "grand",
+      "usage_context": ["formal_performances", "ceremonies", "demonstrations"],
+      "characteristics": [
+        "Extended melodic development",
+        "Complex ornamental patterns",
+        "Demonstrates mastery of technique",
+        "Suitable for solo performances"
+      ],
+      "typical_tempo_range_bpm": [80, 120],
+      "example_lais": ["lai_yai_traditional"],
+      "tuning_notes": {
+        "phin": ["D", "A", "D"],
+        "khaen": ["C", "D", "E", "G", "A"]
+      }
+    },
+    {
+      "mode_id": "MODE_006",
+      "name_thai": "ลายสู่สุดแสน",
+      "name_english": "Lai Su Sudsaen",
+      "name_romanized": "Laai Sùu Sùt Sɛ̌ɛn",
+      "description_thai": "ลายเพลงที่มีความยาวและซับซ้อนสูง แสดงถึงความเชี่ยวชาญระดับสูง",
+      "description_english": "Highly complex and extended pattern demonstrating master-level proficiency.",
+      "scale_type": "mixed_complex",
+      "interval_pattern": ["variable_complex"],
+      "notes_relative": ["full_chromatic_within_mode"],
+      "notes_c_major": ["variable"],
+      "notes_d_major": ["variable"],
+      "mood": "virtuosic",
+      "usage_context": ["master_performances", "competitions", "demonstrations"],
+      "characteristics": [
+        "Extremely complex melodic and rhythmic patterns",
+        "Requires advanced technical skill",
+        "Long duration (often 10+ minutes)",
+        "Showcases full range of instrument and techniques"
+      ],
+      "typical_tempo_range_bpm": [60, 140],
+      "example_lais": ["lai_su_sudsaen_master"],
+      "tuning_notes": {
+        "phin": ["variable"],
+        "khaen": ["variable"]
+      }
+    }
+  ],
+  "notes": {
+    "interval_notation": {
+      "W": "Whole step (2 semitones)",
+      "H": "Half step (1 semitone)",
+      "W+H": "Minor third (3 semitones)"
+    },
+    "tuning_variability": "Actual tunings may vary by region, performer preference, and specific instrument construction. The tunings listed are common standards.",
+    "cultural_context": "These modes and patterns (lai) are fundamental to Isan musical tradition and carry deep cultural significance. They are typically learned through oral tradition and master-apprentice relationships."
+  }
+}

@@ -1,0 +1,195 @@
+# Isan Music MIR Dataset Configuration
+# ตั้งค่าชุดข้อมูล MIR ดนตรีอีสาน
+
+dataset:
+  name: "Isan Traditional Music MIR Dataset"
+  version: "1.0.0-alpha"
+  description: "High-quality MIR dataset for Phin and Khaen"
+  
+  # ข้อมูลชุดข้อมูล (Dataset Information)
+  metadata:
+    language: ["Thai", "Isan"]
+    region: "Northeastern Thailand (Isan)"
+    instruments: ["phin", "khaen", "ensemble"]
+    total_clips_target: 5000
+    phin_clips_target: 2500
+    khaen_clips_target: 2000
+    ensemble_clips_target: 500
+  
+  # คุณภาพเสียง (Audio Quality)
+  audio:
+    format: "wav"
+    sample_rate: 22050
+    bit_depth: 16
+    channels: 1  # mono
+    loudness_target: -23  # LUFS
+    snr_minimum: 30  # dB
+    duration_min: 3  # seconds
+    duration_max: 60  # seconds
+  
+  # การแบ่งข้อมูล (Data Split)
+  split:
+    train: 0.80
+    val: 0.10
+    test: 0.10
+    stratify_by: ["instrument", "mode"]
+    random_seed: 42
+  
+  # License และ Citation
+  license:
+    name: "CC-BY-SA-4.0"
+    url: "https://creativecommons.org/licenses/by-sa/4.0/"
+    attribution: "[Your Name/Institution]"
+    year: 2025
+  
+  citation:
+    bibtex: "CITATION.bib"
+    doi: "[To be generated]"
+
+# เครื่องดนตรี (Instruments)
+instruments:
+  phin:
+    name_thai: "พิณอีสาน"
+    name_english: "Phin"
+    description: "3-stringed plucked lute"
+    strings: 3
+    tunings: ["standard", "thang_san", "thang_yao"]
+  
+  khaen:
+    name_thai: "แคน"
+    name_english: "Khaen"
+    description: "16-pipe bamboo mouth organ"
+    pipes: 16
+    range_notes: 32  # 2 octaves polyphonic
+  
+  ensemble:
+    name_thai: "วงดนตรี"
+    name_english: "Ensemble"
+    description: "Phin + Khaen combined"
+
+# โหมดดนตรี (Musical Modes)
+musical_modes:
+  thang_san:
+    name_thai: "ทางซั้น"
+    description: "Pentatonic scale, joyful mood"
+    notes: ["C", "D", "E", "G", "A"]
+  
+  thang_yao:
+    name_thai: "ทางย้าว"
+    description: "Pentatonic scale, melancholic mood"
+    notes: ["C", "Eb", "F", "G", "Bb"]
+  
+  lai_po_sai:
+    name_thai: "ลายโป้ซาย"
+    description: "Traditional pattern style"
+
+# เทคนิคการบรรเลง (Playing Techniques)
+techniques:
+  phin:
+    - "pluck_single"  # ดีดเดี่ยว
+    - "pluck_double"  # ดีดคู่
+    - "sabud"  # สะบัด
+    - "vibrato"  # สั่น
+    - "hammer_on"  # ตีท้าย
+    - "pull_off"  # ดึงออก
+    - "slide"  # เลื่อน
+    - "mute"  # อั้น
+  
+  khaen:
+    - "drone"  # เสียงต่อเนื่อง
+    - "polyphonic"  # หลายเสียงพร้อมกัน
+    - "staccato"  # ขาดๆ
+    - "legato"  # ต่อเนื่อง
+    - "trill"  # สั่น
+    - "glissando"  # เลื่อน
+    - "breath_attack"  # เน้นลมหายใจ
+
+# Pipeline Configuration (Airflow)
+pipeline:
+  download:
+    max_concurrent: 5
+    retry_attempts: 3
+    timeout_seconds: 300
+  
+  validation:
+    check_duration: true
+    check_silence: true
+    check_corruption: true
+    silence_threshold_db: -60
+    min_non_silence_duration: 2  # seconds
+  
+  normalization:
+    target_sample_rate: 22050
+    target_channels: 1
+    target_loudness: -23  # LUFS
+    remove_silence: true
+    trim_threshold_db: -40
+  
+  feature_extraction:
+    mfcc:
+      n_mfcc: 40
+      hop_length: 512
+      n_fft: 2048
+    
+    mel_spectrogram:
+      n_mels: 128
+      hop_length: 512
+      n_fft: 2048
+      fmin: 20
+      fmax: 8000
+    
+    chroma:
+      n_chroma: 12
+      hop_length: 512
+    
+    spectral_contrast:
+      n_bands: 6
+      fmin: 200
+  
+  augmentation:
+    pitch_shift:
+      range: [-2, 2]  # semitones
+    
+    time_stretch:
+      range: [0.8, 1.2]
+    
+    add_noise:
+      snr_range: [15, 40]  # dB
+      noise_types: ["ambient_isan", "market", "temple", "nature"]
+    
+    reverb:
+      room_types: ["temple", "concert_hall", "outdoor"]
+    
+    eq:
+      low_shelf: [-3, 3]  # dB
+      high_shelf: [-3, 3]  # dB
+
+# Storage (Cloud/Local)
+storage:
+  local:
+    raw_data: "data/raw"
+    processed_data: "data/processed"
+    features: "data/features"
+    models: "models"
+  
+  dvc:
+    remote: "s3://your-bucket/isan-music-dataset"
+  
+  huggingface:
+    dataset_name: "your-username/isan-music-mir-dataset"
+    organization: "[Your Organization]"
+
+# Quality Metrics
+quality_metrics:
+  audio:
+    min_snr_db: 30
+    max_clipping_ratio: 0.01
+    min_dynamic_range_db: 20
+  
+  annotation:
+    min_agreement_ratio: 0.95
+    required_annotators: 2
+  
+  model:
+    baseline_min_accuracy: 0.70
+    min_f1_score: 0.65
